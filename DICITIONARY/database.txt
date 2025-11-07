@@ -1,0 +1,73 @@
+-- Create the database
+CREATE DATABASE MiniDictionary;
+GO
+
+USE MiniDictionary;
+GO
+
+-- Create Words table
+CREATE TABLE Words (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    Word NVARCHAR(100) UNIQUE NOT NULL,
+    Meaning NVARCHAR(MAX),
+    Synonyms NVARCHAR(MAX),
+    Antonyms NVARCHAR(MAX),
+    RelatedWords NVARCHAR(MAX)
+);
+GO
+
+-- Insert dictionary words
+INSERT INTO Words (Word, Meaning, Synonyms, Antonyms, RelatedWords)
+VALUES
+('happy', 'Feeling or showing pleasure or contentment.', 'joyful, cheerful', 'sad, unhappy', 'content, delighted'),
+('fast', 'Moving or capable of moving at high speed.', 'quick, rapid', 'slow, sluggish', 'swift, speedy'),
+('angry', 'Feeling or showing strong annoyance.', 'mad, furious', 'calm, happy', 'irate, annoyed'),
+('bright', 'Giving out or reflecting a lot of light.', 'shiny, radiant', 'dull, dark', 'luminous, sparkling'),
+('calm', 'Not showing or feeling nervousness.', 'peaceful, relaxed', 'angry, agitated', 'tranquil, serene'),
+('brave', 'Ready to face and endure danger.', 'courageous, bold', 'cowardly, timid', 'valiant, heroic'),
+('cold', 'Of or at a low temperature.', 'chilly, freezing', 'hot, warm', 'cool, icy'),
+('dark', 'With little or no light.', 'dim, shadowy', 'bright, light', 'gloomy, murky'),
+('easy', 'Achieved without great effort.', 'simple, effortless', 'hard, difficult', 'straightforward, smooth'),
+('fun', 'Enjoyment, amusement, or lighthearted pleasure.', 'enjoyable, entertaining', 'boring, dull', 'amusing, lively'),
+('small', 'Of a size that is less than normal.', 'tiny, little', 'large, big', 'miniature, compact'),
+('big', 'Of considerable size or extent.', 'large, huge', 'small, tiny', 'gigantic, massive'),
+('strong', 'Having the power to move heavy weights.', 'powerful, sturdy', 'weak, fragile', 'robust, mighty'),
+('weak', 'Lacking physical strength.', 'fragile, feeble', 'strong, powerful', 'frail, delicate'),
+('smart', 'Having or showing a quick intelligence.', 'intelligent, clever', 'stupid, dull', 'bright, sharp'),
+('dull', 'Lacking interest or excitement.', 'boring, uninteresting', 'bright, exciting', 'bland, tedious'),
+('rich', 'Having a great deal of money.', 'wealthy, affluent', 'poor, broke', 'prosperous, well-off'),
+('poor', 'Lacking sufficient money.', 'needy, impoverished', 'rich, wealthy', 'destitute, penniless'),
+('soft', 'Easy to mold, cut, or compress.', 'gentle, tender', 'hard, rough', 'smooth, plush'),
+('hard', 'Solid, firm, and resistant to pressure.', 'tough, rigid', 'soft, easy', 'strong, stiff'),
+('young', 'Having lived for only a short time.', 'youthful, junior', 'old, aged', 'new, fresh'),
+('old', 'Having lived for a long time.', 'aged, senior', 'young, new', 'ancient, elderly'),
+('sad', 'Feeling or showing sorrow.', 'unhappy, sorrowful', 'happy, joyful', 'melancholy, gloomy'),
+('quick', 'Moving fast or doing something in a short time.', 'fast, rapid', 'slow, sluggish', 'swift, speedy'),
+('slow', 'Not fast.', 'sluggish, gradual', 'fast, quick', 'lethargic, delayed'),
+('coward', 'Lacking courage.', 'timid, fearful', 'brave, courageous', 'afraid, chicken'),
+('stupid', 'Lacking intelligence.', 'dull, foolish', 'smart, clever', 'silly, dumb'),
+('boring', 'Not interesting.', 'dull, tedious', 'fun, enjoyable', 'tedious, monotonous'),
+('hot', 'Having a high temperature.', 'warm, blazing', 'cold, cool', 'scorching, heated'),
+('love', 'A deep affection.', 'affection, care', 'hate, dislike', 'passion, fondness'),
+('hate', 'Intense dislike.', 'dislike, loathe', 'love, affection', 'detest, despise'),
+('peace', 'Freedom from disturbance.', 'calm, tranquility', 'war, conflict', 'serenity, harmony'),
+('war', 'Conflict between groups.', 'battle, fight', 'peace, calm', 'combat, struggle'),
+('friend', 'A person you like.', 'companion, buddy', 'enemy, foe', 'ally, mate'),
+('enemy', 'A person who opposes you.', 'foe, opponent', 'friend, rival', 'adversary, antagonist'),
+('joy', 'A feeling of great pleasure.', 'happiness, delight', 'sadness, sorrow', 'glee, elation'),
+('fear', 'An unpleasant emotion.', 'terror, anxiety', 'courage, bravery', 'dread, panic');
+GO
+
+-- Create SearchHistory table
+CREATE TABLE SearchHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    Word NVARCHAR(100),
+    SearchTime DATETIME DEFAULT GETDATE()
+);
+GO
+
+-- View the tables
+SELECT * FROM Words;
+SELECT * FROM SearchHistory ORDER BY SearchTime DESC;
+GO
+

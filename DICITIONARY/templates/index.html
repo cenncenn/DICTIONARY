@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Dictionary</title>
+    <style>
+        /* Global Styling */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Georgia', serif;
+            background: #f4e8ff; 
+            color: #cd4785;
+            box-sizing: border-box;
+        }
+
+        /* Container */
+        .container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* Search Panel  */
+        .search-panel {
+            flex: 1;
+            min-width: 400px;
+            background: #9b4d9b; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); 
+            border-radius: 10px; 
+        }
+
+        .search-panel h1 {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .search-panel input[type="text"] {
+            width: 85%;
+            padding: 18px;
+            font-size: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #fff;
+            background: #e0b2ff; 
+            color: #330066;
+            outline: none;
+            transition: background 0.3s ease;
+        }
+
+        .search-panel input[type="text"]:focus {
+            background: #ff66cc; 
+            color: white;
+        }
+
+        .search-panel button {
+            width: 60%;
+            padding: 15px;
+            font-size: 22px;
+            background: #9c4d97;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s ease;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-panel button:hover {
+            background: #9933cc; 
+        }
+
+        /* Results Panel with a Book Page Effect */
+        .results-panel {
+            flex: 2;
+            background: #fff; 
+            padding: 50px;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            border-radius: 10px;
+            font-size: 22px;
+            margin-left: 20px;
+        }
+
+        /* Card (Page-like) */
+        .card {
+            background: #f9e0f3; 
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); 
+            border-left: 10px solid #9b4d9b; 
+        }
+
+        .card h2 {
+            font-size: 50px;
+            color: #330066;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .card p {
+            font-size: 50px;
+            margin: 10px 0;
+            color: #444;
+        }
+
+        /* Error Message (Like a torn page) */
+        .not-found {
+            color: #ff4d4d;
+            font-weight: bold;
+            font-size: 50px;
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 77, 77, 0.2);
+            border-radius: 10px;
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .search-panel, .results-panel {
+                width: 100%;
+                margin: 0;
+                padding: 30px;
+            }
+
+            .search-panel input[type="text"], .search-panel button {
+                font-size: 18px;
+                padding: 14px;
+            }
+
+            .card h2 {
+                font-size: 26px;
+            }
+
+            .card p {
+                font-size: 16px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Search Panel -->
+        <div class="search-panel">
+            <h1>MINI DICTIONARY</h1>
+            <form method="POST">
+                <input type="text" name="keyword" placeholder="Enter a word..." required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="results-panel">
+            {% if result %}
+            <div class="card">
+                <h2>{{ result['Word'] }}</h2>
+                <p><strong>Meaning:</strong> {{ result['Meaning'] }}</p>
+                <p><strong>Synonyms:</strong> {{ result['Synonyms'] }}</p>
+                <p><strong>Antonyms:</strong> {{ result['Antonyms'] }}</p>
+                <p><strong>Related Words:</strong> {{ result['RelatedWords'] }}</p>
+            </div>
+            {% elif request.method == "POST" %}
+            <p class="not-found">Word not found in dictionary!</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
